@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Free Taxi – prototype</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+    .map {
+      width: 100vw;
+      height: 100vh;
+      background: #e0e0e0;
+      position: relative;
+      overflow: hidden;
+    }
+    /* дороги */
+    .road {
+      position: absolute;
+      background: #fff;
+    }
+    .road.h {
+      height: 40px;
+      width: 100%;
+      top: 40%;
+    }
+    .road.v {
+      width: 40px;
+      height: 100%;
+      left: 45%;
+    }
+    /* машина */
+    .car {
+      width: 26px;
+      height: 16px;
+      background: #ffffff;
+      border: 2px solid #000;
+      position: absolute;
+      top: 42%;
+      left: 5%;
+      border-radius: 4px;
+    }
+    /* пассажиры */
+    .passenger {
+      width: 16px;
+      height: 16px;
+      background: #00c853;
+      border-radius: 50%;
+      position: absolute;
+      border: 2px solid #fff;
+      box-shadow: 0 0 4px rgba(0,0,0,0.3);
+    }
+    .p1 { top: 36%; left: 35%; }
+    .p2 { top: 50%; left: 60%; }
+    .p3 { top: 30%; left: 75%; }
+
+    /* маршрут */
+    .route {
+      position: absolute;
+      top: 50%;
+      left: 5%;
+      width: 80%;
+      height: 0;
+      border-top: 3px solid #e53935;
+    }
+
+    .label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="map">
+    <div class="label">Free Taxi – demo route</div>
+    <div class="road h"></div>
+    <div class="road v"></div>
+    <div class="route"></div>
+    <div class="car" id="car"></div>
+    <div class="passenger p1"></div>
+    <div class="passenger p2"></div>
+    <div class="passenger p3"></div>
+  </div>
+
+  <script>
+    // простая анимация машины слева направо
+    const car = document.getElementById('car');
+    let x = 5;
+    function move() {
+      x += 0.2;
+      if (x > 80) x = 5;
+      car.style.left = x + '%';
+      requestAnimationFrame(move);
+    }
+    move();
+  </script>
+</body>
+</html>
 <h1>Free Taxi Prototype</h1> 
